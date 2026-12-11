@@ -122,6 +122,12 @@ section.s { padding: 120px 0; }
 .card .no { font: 900 13px/1 var(--en); letter-spacing: .1em; color: var(--accent); position: relative; z-index: 1; }
 .card .nm { position: relative; z-index: 1; margin: auto 0 8px; font-weight: 900; font-size: 26px; line-height: 1.2; }
 .card .one { position: relative; z-index: 1; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+.card .feat { position: relative; z-index: 1; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); line-height: 1.65; }
+.card .lk { position: relative; z-index: 3; align-self: flex-start; margin-top: 12px; font-size: 12px; font-weight: 900; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+.card .lk:hover { color: var(--accent); }
+.card .hit { all: unset; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+.card .hit:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+.card.main .feat, .card.main .lk { color: var(--on-accent); border-color: rgba(255, 255, 255, .5); }
 .card .go { position: absolute; right: 16px; top: 16px; z-index: 1; font: 900 18px/1 var(--en); transition: transform .4s var(--ease); }
 .card:hover .go { transform: translate(3px, -3px) rotate(-8deg); }
 .card .wash { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 70%; transform: translateX(-105%) rotate(-6deg); transition: transform .55s var(--ease); z-index: 0; }
@@ -229,6 +235,7 @@ footer .wrap { display: flex; justify-content: space-between; }
   .card { min-height: 180px; padding: 16px; }
   .card .nm { font-size: 19px; }
   .card .one { font-size: 12px; }
+  .card .feat { font-size: 11.5px; }
   .card.main { grid-column: 1 / -1; grid-row: auto; min-height: 340px; padding: 22px; }
   .nums { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .contact .wrap { grid-template-columns: 1fr; }
@@ -401,15 +408,15 @@ footer .wrap { display: flex; justify-content: space-between; }
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const apps = [
-    { nm: 'はよおきんかい', one: '二度寝させないWeb目覚まし',
+    { nm: 'はよおきんかい', f: '計算・スマホを振る・カメラで物を写すなどのミッションをこなすまで止まりません。', rk: 'https://webtool-labs.com/services/hayo/', one: '二度寝させないWeb目覚まし',
       k: '自分が朝に弱く、二度寝してしまうことが多かったので、二度寝させない目覚ましを作りました。',
       w: '計算・スマホを振る・カメラで物を写すなどのミッションをこなさないと止まりません。カメラのミッションは画像認識で判定しています。',
       t: ['Flask', 'Firebase', 'YOLO（画像認識）', 'Gemini'], app: 'https://hayo.webtool-labs.com/', gh: 'https://github.com/u-shin16/hayookinnkai' },
-    { nm: 'まとめときや', one: 'メモを親子の階層で整理できるWebメモ帳',
+    { nm: 'まとめときや', f: 'メモとマインドマップを行き来でき、合言葉で共同編集もできます。', rk: 'https://webtool-labs.com/services/matome/', one: 'メモを親子の階層で整理できるWebメモ帳',
       k: 'Apple純正のメモアプリを使っていましたが、パソコン版にある階層でメモを整理する機能がスマホ版になく、不便でした。まず自分が便利に使えるものを作りました。',
       w: 'メモとマインドマップを行き来できます。合言葉で共同編集でき、Claudeから会話でメモやTodoを扱える連携（MCP）も作りました。',
       t: ['Flask', 'Firebase（Firestore）', 'MCP'], app: 'https://matome.webtool-labs.com/', gh: 'https://github.com/u-shin16/matometokiya' },
-    { nm: 'まーじゃんしよか', one: '麻雀をやってみたいけどできない人が、これ1つで打てるようになる学習アプリ',
+    { nm: 'まーじゃんしよか', f: '章ごとに少しずつ覚えて、CPU戦や友だちとの対局ですぐ試せます。毎日の「今日の1問」もあります。', rk: 'https://webtool-labs.com/services/mahjong/', one: '麻雀をやってみたいけどできない人が、これ1つで打てるようになる学習アプリ',
       body: `
         <h4>作ったきっかけ</h4>
         <p>友だちと麻雀がしたいのに、周りにできる人が少なかったことです。</p>
@@ -424,23 +431,23 @@ footer .wrap { display: flex; justify-content: space-between; }
         <h4>これから</h4>
         <p>この学び方を、麻雀ゲームのチュートリアルとして使ってもらうことが目標です。</p>`,
       t: ['Flask', 'JavaScript', 'Firebase', 'Gemini', '自作の打牌モデル'], app: 'https://mahjong.webtool-labs.com/', gh: 'https://github.com/u-shin16/mahjongsiyoka' },
-    { nm: '返事きたで', one: '複数のGoogleフォームに届いた問い合わせを、1つの画面で確認・対応管理するアプリ',
+    { nm: '返事きたで', f: '届いた回答を新しい順に並べ、未対応・対応済みなどの状態を付けて管理できます。', rk: 'https://webtool-labs.com/services/henji/', one: '複数のGoogleフォームに届いた問い合わせを、1つの画面で確認・対応管理するアプリ',
       k: '自分のサービスごとにGoogleフォームを問い合わせ窓口にしていて、新しい回答を確かめるにはフォームを1つずつ開く必要があり、見落としも起きやすかったためです。',
       w: '届いた回答をメールの受信箱のように新しい順に並べ、未対応・対応済みなどの状態を付けられるようにしました。フォームは読み取りだけで扱います。',
       t: ['Flask', 'Google Forms API', 'Firestore'], app: 'https://henji.webtool-labs.com/', gh: 'https://github.com/u-shin16/henjikitade' },
-    { nm: 'おえかきやろか', one: '時間を決めて、ランダムなお題を描く練習アプリ',
+    { nm: 'おえかきやろか', f: 'ジャンル・モード・制限時間・枚数を選ぶと、時間が来るたび次のお題へ進みます。', rk: 'https://webtool-labs.com/services/oekaki/', one: '時間を決めて、ランダムなお題を描く練習アプリ',
       k: '友だちが30秒ドローイングをしていて、お題をもっと増やしたり、ジャンルやモードをたくさん選べたりしたほうがいいと思って作りました。',
       w: 'ジャンル（ポケモン、動物、乗り物など）、イラストと写真のモード、制限時間、枚数を選べます。時間が来たら自動で次のお題へ進みます。',
       t: ['Flask', 'JavaScript', 'PokeAPI'], app: 'https://oekaki.webtool-labs.com/', gh: 'https://github.com/u-shin16/oekakiyaroka' },
-    { nm: 'よう見とんで', one: 'noteで、フォローを返してくれていない人を見つけて整理するツール',
+    { nm: 'よう見とんで', f: 'フォローを返していない人を一覧にして、選んでまとめて解除できます。', rk: 'https://webtool-labs.com/services/mitonde/', one: 'noteで、フォローを返してくれていない人を見つけて整理するツール',
       k: 'noteを運用する中で、フォローを解除された人をこちらからも解除できたら便利だと思ったからです。',
       w: 'フォロー一覧を照らし合わせて、フォローを返していない人を一覧にし、選んでまとめて解除できます。noteの通信制限にかかった分は、時間をおいて自動でやり直します。',
       t: ['Flask', 'JavaScript', 'Chrome拡張機能'], app: 'https://mitonde.webtool-labs.com/', gh: 'https://github.com/u-shin16/youmitonde' },
-    { nm: 'おまえばか?', one: '友だちと部屋を作って遊ぶ、オンライン早押しクイズ',
+    { nm: 'おまえばか?', f: '1単語ずつ出る問題文を早押しで答えます。部屋コードで最大8人まで遊べます。', rk: 'https://webtool-labs.com/services/omaebaka/', one: '友だちと部屋を作って遊ぶ、オンライン早押しクイズ',
       k: '英語の勉強がしたかったことと、早押しクイズが好きで、みんなでやりたいと思ったからです。',
       w: '問題文が1単語ずつ出て、分かった瞬間に押す早押しです。答えは1文字ずつ選んで綴ります。英語の問題には日本語訳が付きます。部屋コードを送れば最大8人で遊べます。',
       t: ['Flask', 'Flask-SocketIO（リアルタイム通信）', 'Firebase Authentication'], app: 'https://omaebaka.webtool-labs.com/', gh: 'https://github.com/u-shin16/omaebaka' },
-    { nm: 'らくがきするぞ', one: '絵を描くことだけに絞ったホワイトボード',
+    { nm: 'らくがきするぞ', f: '紙のサイズを選んですぐ描けます。AIに頼むと、ペンの線で絵を描いてくれます。', rk: 'https://webtool-labs.com/services/rakugaki/', one: '絵を描くことだけに絞ったホワイトボード',
       k: 'Apple純正のホワイトボードなどのお絵描きアプリは機能が多すぎて、絵を描きたいだけでも面倒でした。そこで、絵を描くことだけに絞ったアプリを作りました。',
       w: '紙のサイズを選んですぐ描けます。AIに頼むと、ネットで見た目を調べたうえで、アプリのペンの線として描いてくれます。あとから消したり描き足したりもできます。',
       t: ['Flask', 'JavaScript', 'Gemini'], app: 'https://rakugaki.webtool-labs.com/', gh: 'https://github.com/u-shin16/rakugakisuruzo' },
@@ -450,7 +457,7 @@ footer .wrap { display: flex; justify-content: space-between; }
   const wash = '<span class="wash" aria-hidden="true"><svg viewBox="0 0 600 100" preserveAspectRatio="none"><path d="M0 40 C 150 10, 400 30, 600 14 L 600 100 L 0 100 Z"/></svg></span>';
   const grid = document.getElementById('works-grid');
   grid.innerHTML = apps.map((a, i) => `
-    <button type="button" class="card rv${a.main ? ' main' : ''}" data-i="${i}" style="--d:${(i * .05).toFixed(2)}s">
+    <div class="card rv${a.main ? ' main' : ''}" data-i="${i}" style="--d:${(i * .05).toFixed(2)}s">
       ${a.main ? `<span class="streak" aria-hidden="true"><svg viewBox="0 0 600 100" preserveAspectRatio="none"><path d="${stroke}"/></svg></span>` : ''}
       ${wash}
       <span class="no">${pad(i)}</span>
@@ -458,7 +465,10 @@ footer .wrap { display: flex; justify-content: space-between; }
       <span class="go" aria-hidden="true">↗︎</span>
       <span class="nm">${a.main ? 'まーじゃん<br>しよか' : a.nm}</span>
       <span class="one">${a.one}</span>
-    </button>`).join('');
+      <span class="feat">${a.f}</span>
+      <button type="button" class="hit" aria-label="${a.nm}の詳しい所を開く"></button>
+      <a class="lk" href="${a.rk}" target="_blank" rel="noopener">RakuYadeの紹介ページ <span class="a">↗︎</span></a>
+    </div>`).join('');
 
   /* 詳しい所 */
   const $ = id => document.getElementById(id);
@@ -470,13 +480,13 @@ footer .wrap { display: flex; justify-content: space-between; }
     $('p-one').textContent = a.one;
     $('p-body').innerHTML = (a.body || `<h4>作ったきっかけ</h4><p>${a.k}</p><h4>工夫したこと</h4><p>${a.w}</p>`) +
       `<h4>使った技術</h4><div class="chips">${a.t.map(x => `<span>${x}</span>`).join('')}</div>
-       <div class="links"><a class="btn o" href="${a.app}" target="_blank" rel="noopener">アプリを開く <span class="a">↗︎</span></a><a class="btn" href="${a.gh}" target="_blank" rel="noopener">GitHub <span class="a">↗︎</span></a></div>`;
+       <div class="links"><a class="btn o" href="${a.app}" target="_blank" rel="noopener">アプリを開く <span class="a">↗︎</span></a><a class="btn" href="${a.gh}" target="_blank" rel="noopener">GitHub <span class="a">↗︎</span></a><a class="btn" href="${a.rk}" target="_blank" rel="noopener">RakuYadeの紹介ページ <span class="a">↗︎</span></a></div>`;
     $('panel').scrollTop = 0;
     document.body.classList.add('open');
     $('close').focus();
   };
   const close = () => { document.body.classList.remove('open'); last?.focus(); };
-  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { last = c; open(+c.dataset.i); } });
+  grid.addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) { last = h; open(+h.closest('.card').dataset.i); } });
   $('close').addEventListener('click', close);
   $('scrim').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
